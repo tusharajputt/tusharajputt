@@ -637,6 +637,9 @@
     </style>
 </head>
 <body>
+    <body>
+    @include('partials.navbar')
+
     <main class="app-shell">
         <header class="brand-header">
             <div class="brand-logo">
