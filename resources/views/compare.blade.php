@@ -416,7 +416,7 @@
     <main class="compare-shell">
         <section class="card">
             <h1 class="head-title">Product Price Compare</h1>
-            <p class="head-sub">Kisi bhi product ka naam likhein — Amazon, Flipkart aur baaki Indian sites ka price compare karke seedha website par jayein.</p>
+            <p class="head-sub">Search any product to compare prices across Amazon, Flipkart, and other top Indian stores with direct store links.</p>
 
             <form class="search-form" id="searchForm">
                 <input
@@ -461,7 +461,7 @@
 
         <section id="resultsArea">
             <div class="card status-box">
-                Upar kisi bhi product ka naam search karein price comparison dekhne ke liye.
+                Search for any product above to compare prices across stores.
             </div>
         </section>
     </main>
@@ -525,7 +525,7 @@
             });
 
             if (!list.length) {
-                resultsArea.innerHTML = `<div class="card status-box">Is store filter mein koi listing nahi mili. "All Stores" select karein ya upar Direct Store Link use karein.</div>`;
+                resultsArea.innerHTML = `<div class="card status-box">No listings found for this store filter. Select "All Stores" or use the direct store links above.</div>`;
                 return;
             }
 
@@ -584,7 +584,7 @@
             resultsArea.innerHTML = `
                 <div class="card status-box">
                     <div class="spinner"></div>
-                    Amazon, Flipkart aur baaki stores par prices check ho rahe hain...
+                    Checking prices across Amazon, Flipkart, and other stores...
                 </div>
             `;
 

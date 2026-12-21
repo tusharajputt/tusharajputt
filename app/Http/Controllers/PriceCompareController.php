@@ -27,7 +27,7 @@ class PriceCompareController extends Controller
             return response()->json([
                 'success'      => true,
                 'live_prices'  => false,
-                'notice'       => 'Live prices dekhne ke liye .env aur Render Environment mein SERPAPI_KEY add karein. Abhi neeche direct store links ready hain.',
+                'notice'       => 'Live price comparison is currently unavailable. Please configure SERPAPI_KEY in your environment settings, or use the direct store links below.',
                 'query'        => $query,
                 'products'     => [],
                 'quick_stores' => $quickStores,
@@ -53,11 +53,11 @@ class PriceCompareController extends Controller
             ]);
 
             if (!$response->successful()) {
-                $errMsg = $response->json('error') ?? 'Live price API temporarily unavailable.';
+                $errMsg = $response->json('error') ?? 'Live price API is temporarily unavailable.';
                 return response()->json([
                     'success'      => true,
                     'live_prices'  => false,
-                    'notice'       => "Live prices fetch nahi ho paye ({$errMsg}). Aap neeche direct store links se price check kar sakte hain.",
+                    'notice'       => "Unable to fetch live prices ({$errMsg}). You can check prices directly using the store links below.",
                     'query'        => $query,
                     'products'     => [],
                     'quick_stores' => $quickStores,
@@ -105,7 +105,7 @@ class PriceCompareController extends Controller
             $payload = [
                 'success'      => true,
                 'live_prices'  => true,
-                'notice'       => empty($products) ? 'Is product ke liye exact shopping listings nahi mili. Neeche direct store links use karein.' : null,
+                'notice'       => empty($products) ? 'No exact shopping listings were found for this product. Please use the direct store links below.' : null,
                 'query'        => $query,
                 'products'     => $products,
                 'quick_stores' => $quickStores,
@@ -122,7 +122,7 @@ class PriceCompareController extends Controller
             return response()->json([
                 'success'      => true,
                 'live_prices'  => false,
-                'notice'       => 'Network issue ki wajah se live prices load nahi hue. Neeche direct store links try karein.',
+                'notice'       => 'Unable to load live prices due to a network error. Please use the direct store links below.',
                 'query'        => $query,
                 'products'     => [],
                 'quick_stores' => $quickStores,

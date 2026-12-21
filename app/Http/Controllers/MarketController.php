@@ -47,7 +47,7 @@ class MarketController extends Controller
         'TECHM.NS'      => 'Tech Mahindra',
         'JSWSTEEL.NS'   => 'JSW Steel',
         'CIPLA.NS'      => 'Cipla',
-        'DRREDDY.NS'    => 'Dr. Reddys Labs',
+        'DRREDDY.NS'    => 'Dr. Reddy\'s Labs',
         'TRENT.NS'      => 'Trent Ltd',
         'BEL.NS'        => 'Bharat Electronics',
         'NESTLEIND.NS'  => 'Nestle India',
@@ -77,7 +77,7 @@ class MarketController extends Controller
 
             return response()->json([
                 'success' => false,
-                'message' => 'Market data abhi fetch nahi ho paya. Thodi der baad Refresh try karein.',
+                'message' => 'Unable to fetch market data right now. Please try refreshing again shortly.',
             ], 503);
         }
 

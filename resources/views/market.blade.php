@@ -338,6 +338,15 @@
             maximumFractionDigits: 2
         });
 
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
         function formatPrice(val) {
             return '₹' + inrFormatter.format(val);
         }
@@ -362,7 +371,7 @@
             const list = activeTab === 'gainers' ? marketData.gainers : marketData.losers;
 
             if (!list || list.length === 0) {
-                marketContent.innerHTML = `<div class="status-box">Abhi koi ${activeTab === 'gainers' ? 'gainer' : 'loser'} stock available nahi hai.</div>`;
+                marketContent.innerHTML = `<div class="status-box">No ${activeTab === 'gainers' ? 'gainer' : 'loser'} stocks are available right now.</div>`;
                 return;
             }
 
@@ -374,8 +383,8 @@
                 return `
                     <div class="stock-row">
                         <div class="stock-left">
-                            <div class="stock-symbol">${stock.symbol}</div>
-                            <div class="stock-name">${stock.name}</div>
+                            <div class="stock-symbol">${escapeHtml(stock.symbol)}</div>
+                            <div class="stock-name">${escapeHtml(stock.name)}</div>
                         </div>
                         <div class="stock-right">
                             <div class="stock-price">${formatPrice(stock.price)}</div>
@@ -409,7 +418,7 @@
                 const json = await res.json();
 
                 if (!res.ok || !json.success) {
-                    throw new Error(json.message || 'Failed to load market data');
+                    throw new Error(json.message || 'Failed to load market data. Please try again.');
                 }
 
                 marketData = json.data;
@@ -418,7 +427,7 @@
                 updatedAtText.textContent = 'Last updated: ' + (marketData.updated_at || '--');
                 renderStocks();
             } catch (err) {
-                marketContent.innerHTML = `<div class="status-box" style="color:#dc2626;">${err.message}</div>`;
+                marketContent.innerHTML = `<div class="status-box" style="color:#dc2626;">${escapeHtml(err.message)}</div>`;
             } finally {
                 refreshBtn.disabled = false;
                 refreshBtn.textContent = 'Refresh Data';
