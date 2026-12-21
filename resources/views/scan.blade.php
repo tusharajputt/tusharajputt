@@ -47,7 +47,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: flex-start;
-            padding: 24px 16px 40px;
+            padding: 20px 16px 40px;
         }
 
         .app-shell {
@@ -134,45 +134,6 @@
             font-size: 14px;
             line-height: 1.5;
             color: var(--text-muted);
-        }
-
-        /* Language Switcher */
-        .section-label {
-            display: block;
-            font-size: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-light);
-            margin-bottom: 8px;
-        }
-
-        .lang-group {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-            background: #f1f5f9;
-            padding: 5px;
-            border-radius: var(--radius-md);
-            margin-bottom: 20px;
-        }
-
-        .lang-btn {
-            border: none;
-            background: transparent;
-            color: var(--text-muted);
-            font-size: 14px;
-            font-weight: 600;
-            padding: 10px 12px;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.18s ease;
-        }
-
-        .lang-btn.active {
-            background: #ffffff;
-            color: var(--primary);
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
         }
 
         /* Action Buttons */
@@ -637,7 +598,6 @@
     </style>
 </head>
 <body>
-    <body>
     @include('partials.navbar')
 
     <main class="app-shell">
@@ -667,13 +627,7 @@
         <section class="card">
             <div class="hero-copy">
                 <h1>Understand Any Document Instantly</h1>
-                <p>Capture a clear photo of a bill, lab report, or letter to get a simple spoken summary.</p>
-            </div>
-
-            <span class="section-label">Summary & Voice Language</span>
-            <div class="lang-group" role="group" aria-label="Select Language">
-                <button type="button" class="lang-btn active" data-lang="hi">Hindi</button>
-                <button type="button" class="lang-btn" data-lang="en">English</button>
+                <p>Capture a clear photo of a bill, lab report, or letter to get a simple English voice summary.</p>
             </div>
 
             <div class="action-zone" id="actionZone">
@@ -771,7 +725,7 @@
     </div>
 
     <script>
-        let selectedLang = 'hi';
+        const selectedLang = 'en';
         let currentSummary = '';
         let previewUrl = null;
         let mediaStream = null;
@@ -781,7 +735,6 @@
         let speedIndex = 1;
 
         const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
-        const langVoiceMap = { hi: 'hi-IN', en: 'en-IN' };
 
         const actionZone = document.getElementById('actionZone');
         const openCameraBtn = document.getElementById('openCameraBtn');
@@ -806,15 +759,6 @@
         const speedBtn = document.getElementById('speedBtn');
         const copyBtn = document.getElementById('copyBtn');
         const clearBtn = document.getElementById('clearBtn');
-
-        // Language Toggle
-        document.querySelectorAll('.lang-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                selectedLang = btn.dataset.lang;
-            });
-        });
 
         // 1. TAKE PHOTO -> Request Live Camera Permission
         openCameraBtn.addEventListener('click', () => {
@@ -1103,14 +1047,14 @@
             if (!('speechSynthesis' in window) || !text) return;
             window.speechSynthesis.cancel();
 
-            const targetLang = langVoiceMap[selectedLang] || 'hi-IN';
+            const targetLang = 'en-IN';
             const utterance = new SpeechSynthesisUtterance(text);
             utterance.lang = targetLang;
             utterance.rate = speedOptions[speedIndex];
 
             const voices = window.speechSynthesis.getVoices();
-            const matchedVoice = voices.find(v => v.lang.toLowerCase() === targetLang.toLowerCase())
-                || voices.find(v => v.lang.toLowerCase().startsWith(selectedLang));
+            const matchedVoice = voices.find(v => v.lang.toLowerCase() === 'en-in')
+                || voices.find(v => v.lang.toLowerCase().startsWith('en'));
             if (matchedVoice) utterance.voice = matchedVoice;
 
             utterance.onstart = () => {
